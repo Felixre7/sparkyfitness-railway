@@ -13,6 +13,7 @@ Railway, and this repo fixes them:
 | `proxy_pass http://<literal>` | nginx resolves the name once at startup, so the API's private IP is pinned and every backend redeploy leaves the site on 502 | proxies through a variable plus Railway's private resolver, re-resolved per request |
 | `X-Forwarded-For $proxy_add_x_forwarded_for` | appends Railway's edge address, which rotates per request — the API's `trust proxy` reads the edge instead of the user, and the login rate limiter gets a new bucket every request | forwards the leftmost `X-Forwarded-For` entry, which Railway's edge overwrites and a client cannot forge |
 | `worker_processes auto` | reads the host's core count (48), not the container's CPU quota | `NGINX_WORKER_PROCESSES`, default 2 |
+| server-level `add_header` | nginx drops inherited headers in any block declaring one of its own, so the SPA's HTML shipped with no CSP, HSTS or `X-Frame-Options` | includes them explicitly in every such block |
 
 It also adds a local `/healthz`, so the health check never depends on the API
 service being up, and defaults the listen port to `$PORT`.

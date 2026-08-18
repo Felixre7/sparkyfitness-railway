@@ -14,9 +14,14 @@
 #     request. Ours forwards the leftmost entry, which Railway's edge overwrites
 #     and a client therefore cannot forge.
 #   * `worker_processes auto` reads the host's 48 cores, not the container quota.
+#   * upstream's server-level security headers are silently dropped by nginx in
+#     every location that declares an add_header of its own, which is all of the
+#     ones that matter — the SPA's HTML shipped with no CSP, no HSTS and no
+#     X-Frame-Options. Ours includes them explicitly.
 FROM codewithcj/sparkyfitness:v1.6.2
 
 COPY nginx.conf.template /etc/nginx/templates/railway.conf.template
+COPY security-headers.conf /etc/nginx/railway-security-headers.conf
 COPY docker-entrypoint.sh /railway-entrypoint.sh
 RUN chmod +x /railway-entrypoint.sh
 
