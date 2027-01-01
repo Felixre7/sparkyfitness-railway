@@ -6,7 +6,7 @@ export NGINX_LISTEN_PORT="${NGINX_LISTEN_PORT:-${PORT:-8080}}"
 export NGINX_ACCESS_LOG="${NGINX_ACCESS_LOG:-/dev/stdout}"
 export NGINX_ERROR_LOG="${NGINX_ERROR_LOG:-/dev/stderr}"
 export NGINX_RATE_LIMIT="${NGINX_RATE_LIMIT:-5r/s}"
-export SPARKY_FITNESS_SERVER_HOST="${SPARKY_FITNESS_SERVER_HOST:-sparkyfitness-server.railway.internal}"
+export SPARKY_FITNESS_SERVER_HOST="${SPARKY_FITNESS_SERVER_HOST:-sparkyfitnessserver.railway.internal}"
 export SPARKY_FITNESS_SERVER_PORT="${SPARKY_FITNESS_SERVER_PORT:-3010}"
 
 # Only used to echo an Access-Control-Allow-Origin on manifest.json and the

@@ -25,7 +25,7 @@ Everything has a working default; none of these are required.
 | Variable | Default | Purpose |
 |---|---|---|
 | `PORT` | `8080` | port nginx listens on |
-| `SPARKY_FITNESS_SERVER_HOST` | `sparkyfitness-server.railway.internal` | the API service |
+| `SPARKY_FITNESS_SERVER_HOST` | `sparkyfitnessserver.railway.internal` | the API service |
 | `SPARKY_FITNESS_SERVER_PORT` | `3010` | the API's port |
 | `SPARKY_FITNESS_FRONTEND_URL` | `https://$RAILWAY_PUBLIC_DOMAIN` | origin echoed in the CORS headers on `manifest.json` and `/locales/` |
 | `NGINX_RATE_LIMIT` | `5r/s` | per-client limit on `/api/auth/` |

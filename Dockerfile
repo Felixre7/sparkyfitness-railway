@@ -26,7 +26,7 @@ COPY docker-entrypoint.sh /railway-entrypoint.sh
 RUN chmod +x /railway-entrypoint.sh
 
 # Railway defaults, so a deployed template needs no host or port variables.
-ENV SPARKY_FITNESS_SERVER_HOST=sparkyfitness-server.railway.internal \
+ENV SPARKY_FITNESS_SERVER_HOST=sparkyfitnessserver.railway.internal \
     SPARKY_FITNESS_SERVER_PORT=3010 \
     NGINX_WORKER_PROCESSES=2
 
