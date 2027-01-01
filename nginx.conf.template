@@ -1,4 +1,4 @@
-# Derived from SparkyFitness docker/nginx.conf (v1.6.2). Route map, headers and
+# Derived from SparkyFitness docker/nginx.conf (v1.14.1). Route map, headers and
 # limits are upstream's; the client-IP handling and upstream resolution are
 # Railway-specific. See the Dockerfile for why.
 
@@ -101,6 +101,46 @@ server {
     proxy_buffer_size 16k;
     proxy_buffers 16 64k;
     proxy_busy_buffers_size 128k;
+
+    location = /api/admin/backup/restore {
+      # The restore API accepts 500 MiB files. Allow room for multipart overhead.
+      client_max_body_size 501m;
+      # Stream the upload to the backend without spooling the archive in nginx.
+      proxy_http_version 1.1;
+      proxy_request_buffering off;
+      proxy_pass http://$sf_upstream$request_uri;
+    }
+
+    location = /api/foods/bls/bulk-import {
+      # Admin BLS release ZIP upload (up to 50 MB; 51m leaves room for multipart
+      # overhead). Streamed to the backend so a non-admin request is refused
+      # before nginx buffers a large body.
+      client_max_body_size 51m;
+      proxy_http_version 1.1;
+      proxy_request_buffering off;
+      proxy_pass http://$sf_upstream$request_uri;
+    }
+  }
+
+  # OAuth authorization-server and protected-resource discovery for remote MCP
+  # clients. Narrower than /.well-known/ so ACME and unrelated well-known
+  # resources keep using their existing handlers.
+  location ^~ /.well-known/oauth- {
+    proxy_pass http://$sf_upstream$request_uri;
+    proxy_set_header Host $host;
+    proxy_set_header X-Real-IP $sf_client_ip;
+    proxy_set_header X-Forwarded-For $sf_client_ip;
+    proxy_set_header X-Forwarded-Proto $sf_forwarded_proto;
+    proxy_set_header X-Forwarded-Ssl on;
+  }
+
+  location = /.well-known/openid-configuration {
+    proxy_pass http://$sf_upstream$request_uri;
+    proxy_set_header Host $host;
+    proxy_set_header X-Real-IP $sf_client_ip;
+    proxy_set_header X-Forwarded-For $sf_client_ip;
+    proxy_set_header X-Forwarded-Proto $sf_forwarded_proto;
+    proxy_set_header X-Forwarded-Ssl on;
   }
 
   # External MCP endpoint (JSON-RPC over StreamableHTTP), proxied to the server.
